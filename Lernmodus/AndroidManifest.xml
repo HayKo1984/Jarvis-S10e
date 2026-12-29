@@ -1,0 +1,40 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="de.jarvis.lernmodus">
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+ <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+ <uses-permission android:name="android.permission.WAKE_LOCK"/>
+ <uses-permission android:name="android.permission.VIBRATE"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+ <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
+ <uses-permission android:name="com.android.alarm.permission.SET_ALARM"/>
+ <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+ <uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/><uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"/>
+ <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+ <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+ <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
+ <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+ <queries><package android:name="org.pockettts.android.engine"/><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent><package android:name="com.sec.android.app.popupcalculator"/><package android:name="com.sec.android.app.clockpackage"/></queries>
+ <application android:usesCleartextTraffic="false" android:extractNativeLibs="true" android:allowBackup="false" android:label="Jarvis" android:theme="@android:style/Theme.Material.NoActionBar">
+  <provider android:name=".Station" android:authorities="de.jarvis.lernmodus.station" android:permission="android.permission.DUMP" android:exported="true"/>
+  <activity android:name=".Main" android:launchMode="singleTask" android:exported="true" android:windowSoftInputMode="adjustResize">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+  <activity-alias android:name=".Home" android:targetActivity=".Main" android:exported="true">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+  </activity-alias>
+  <service android:name=".Control" android:label="Jarvis · Bildschirm" android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+   <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+   <meta-data android:name="android.accessibilityservice" android:resource="@xml/control"/>
+  </service>
+  <service android:name=".Wake" android:foregroundServiceType="microphone" android:exported="false"/>
+  <service android:name=".Study$Runner" android:foregroundServiceType="dataSync" android:exported="false"/>
+  <receiver android:name=".Study$Receiver" android:exported="false">
+   <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/><action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/></intent-filter>
+  </receiver>
+  <service android:name=".Study" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+  <service android:name=".Review" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+ </application>
+</manifest>
+
